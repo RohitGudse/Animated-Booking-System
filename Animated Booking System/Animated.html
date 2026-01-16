@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Booking System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .booking-container {
+            width: 100%;
+            max-width: 1200px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .booking-steps {
+            display: flex;
+            justify-content: center;
+            padding: 30px 0;
+            position: relative;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            width: 180px;
+            z-index: 1;
+        }
+
+        .step-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            color: #666;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            transition: all 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .step.active .step-circle {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(75, 108, 183, 0.4);
+        }
+
+        .step.completed .step-circle {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .step-label {
+            font-weight: 600;
+            color: #666;
+            transition: all 0.5s ease;
+        }
+
+        .step.active .step-label {
+            color: #182848;
+            font-weight: 700;
+        }
+
+        .step-line {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            width: 180px;
+            height: 4px;
+            background-color: #e0e0e0;
+            z-index: 0;
+            transition: all 0.5s ease;
+        }
+
+        .step-line.active {
+            background-color: #4b6cb7;
+        }
+
+        .booking-content {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+
+        .booking-section {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .booking-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #182848;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        /* Date Picker Styles */
+        .date-picker-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .calendar-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .calendar-header h3 {
+            font-size: 1.5rem;
+            color: #182848;
+        }
+
+        .month-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: none;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: #4b6cb7;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .calendar-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            margin-bottom: 10px;
+            text-align: center;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        .calendar-day {
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: white;
+            border: 2px solid transparent;
+        }
+
+        .calendar-day:hover {
+            background-color: #eef2ff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-day.selected {
+            background-color: #4b6cb7;
+            color: white;
+            border-color: #182848;
+            transform: scale(1.05);
+        }
+
+        .calendar-day.disabled {
+            color: #ccc;
+            cursor: not-allowed;
+            background-color: #f5f5f5;
+        }
+
+        .calendar-day.disabled:hover {
+            background-color: #f5f5f5;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .calendar-day.today {
+            border: 2px solid #4b6cb7;
+        }
+
+        .date-info {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f0f5ff;
+            border-radius: 15px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(75, 108, 183, 0.2); }
+            70% { box-shadow: 0 0 0 15px rgba(75, 108, 183, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(75, 108, 183, 0); }
+        }
+
+        .selected-date-display {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #182848;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .selected-month-year {
+            font-size: 1.5rem;
+            color: #4b6cb7;
+            margin-bottom: 20px;
+        }
+
+        .date-info p {
+            color: #666;
+            margin-top: 15px;
+        }
+
+        /* Time Slots Styles */
+        .time-slots-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .time-slot {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .time-slot:hover {
+            transform: translateY(-5px);
+            border-color: #4b6cb7;
+            box-shadow: 0 8px 15px rgba(75, 108, 183, 0.2);
+        }
+
+        .time-slot.selected {
+            background-color: #4b6cb7;
+            color: white;
+            border-color: #182848;
+            transform: scale(1.05);
+        }
+
+        .time-slot.disabled {
+            background-color: #f5f5f5;
+            color: #aaa;
+            cursor: not-allowed;
+        }
+
+        .time-slot.disabled:hover {
+            transform: none;
+            border-color: #e0e0e0;
+            box-shadow: none;
+        }
+
+        /* Confirmation Styles */
+        .confirmation-container {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .confirmation-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 30px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .confirmation-icon i {
+            font-size: 4rem;
+            color: white;
+        }
+
+        .confirmation-details {
+            background-color: #f9f9f9;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 600px;
+            margin: 30px auto;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+
+        .detail-row {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #182848;
+            width: 150px;
+        }
+
+        .detail-value {
+            color: #333;
+            flex: 1;
+        }
+
+        /* Navigation Buttons */
+        .booking-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .nav-button {
+            padding: 15px 40px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-button.prev {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        .nav-button.prev:hover {
+            background-color: #e0e0e0;
+            transform: translateX(-5px);
+        }
+
+        .nav-button.next {
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+        }
+
+        .nav-button.next:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 20px rgba(75, 108, 183, 0.4);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #f9f9f9;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .date-picker-container {
+                flex-direction: column;
+            }
+            
+            .booking-steps {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            
+            .step-line {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .booking-content {
+                padding: 25px;
+            }
+            
+            .time-slots-container {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            }
+        }
+
+        @media (max-width: 576px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .step {
+                width: 120px;
+            }
+            
+            .nav-button {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .selected-date-display {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <div class="header">
+            <h1><i class="fas fa-calendar-alt"></i> Appointment Booking</h1>
+            <p>Schedule your appointment in just a few simple steps with our intuitive booking system</p>
+        </div>
+        
+        <div class="booking-steps">
+            <div class="step active" data-step="1">
+                <div class="step-circle">1</div>
+                <div class="step-label">Select Date</div>
+            </div>
+            <div class="step-line active"></div>
+            
+            <div class="step" data-step="2">
+                <div class="step-circle">2</div>
+                <div class="step-label">Choose Time</div>
+            </div>
+            <div class="step-line"></div>
+            
+            <div class="step" data-step="3">
+                <div class="step-circle">3</div>
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+        
+        <div class="booking-content">
+            <!-- Date Selection Section -->
+            <div class="booking-section active" id="date-section">
+                <h2 class="section-title">Select a Date</h2>
+                <div class="date-picker-container">
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <h3 id="current-month-year">June 2023</h3>
+                            <div class="month-nav">
+                                <button class="nav-btn prev-month"><i class="fas fa-chevron-left"></i></button>
+                                <button class="nav-btn next-month"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        
+                        <div class="calendar-weekdays">
+                            <div>Sun</div>
+                            <div>Mon</div>
+                            <div>Tue</div>
+                            <div>Wed</div>
+                            <div>Thu</div>
+                            <div>Fri</div>
+                            <div>Sat</div>
+                        </div>
+                        
+                        <div class="calendar-days" id="calendar-days">
+                            <!-- Calendar days will be generated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="date-info">
+                        <div class="selected-date-display" id="selected-day">15</div>
+                        <div class="selected-month-year" id="selected-date-text">June 2023</div>
+                        <p>Your selected date will be highlighted</p>
+                        <p><i class="fas fa-info-circle"></i> Available dates are shown in white</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Time Selection Section -->
+            <div class="booking-section" id="time-section">
+                <h2 class="section-title">Choose a Time Slot</h2>
+                <p style="margin-bottom: 25px; color: #666;">Select a preferred time for your appointment on <span id="selected-date-for-time" style="font-weight: 600;">June 15, 2023</span></p>
+                
+                <div class="time-slots-container">
+                    <!-- Time slots will be generated by JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Confirmation Section -->
+            <div class="booking-section" id="confirmation-section">
+                <h2 class="section-title">Confirm Your Appointment</h2>
+                
+                <div class="confirmation-container">
+                    <div class="confirmation-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    
+                    <h3 style="font-size: 2rem; color: #182848; margin-bottom: 15px;">Booking Confirmed!</h3>
+                    <p style="font-size: 1.2rem; color: #666; max-width: 700px; margin: 0 auto 30px;">Thank you for booking with us. Your appointment has been scheduled successfully. You will receive a confirmation email shortly.</p>
+                    
+                    <div class="confirmation-details">
+                        <div class="detail-row">
+                            <div class="detail-label">Appointment Date:</div>
+                            <div class="detail-value" id="confirm-date">June 15, 2023</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Appointment Time:</div>
+                            <div class="detail-value" id="confirm-time">10:00 AM</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label">Booking Reference:</div>
+                            <div class="detail-value" id="booking-ref">BK-2023-5872</div>
+                        </div>
+                        <div class="detail-row" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0;">
+                            <div class="detail-label">Service Type:</div>
+                            <div class="detail-value">Consultation Session</div>
+                        </div>
+                    </div>
+                    
+                    <p style="color: #666; margin-top: 30px;">If you need to reschedule or cancel your appointment, please contact us at least 24 hours in advance.</p>
+                </div>
+            </div>
+            
+            <div class="booking-navigation">
+                <button class="nav-button prev" id="prev-btn" disabled>
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="nav-button next" id="next-btn">
+                    Next: Choose Time <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Booking System | All rights reserved | <i class="fas fa-phone-alt"></i> Contact: (123) 456-7890</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize variables
+            let currentStep = 1;
+            let selectedDate = new Date();
+            let selectedTime = "";
+            
+            // Initialize the calendar
+            initCalendar();
+            
+            // Generate time slots
+            generateTimeSlots();
+            
+            // Set up navigation buttons
+            document.getElementById('next-btn').addEventListener('click', goToNextStep);
+            document.getElementById('prev-btn').addEventListener('click', goToPrevStep);
+            
+            // Set up month navigation
+            document.querySelector('.prev-month').addEventListener('click', () => changeMonth(-1));
+            document.querySelector('.next-month').addEventListener('click', () => changeMonth(1));
+            
+            // Initialize step circles to be clickable
+            document.querySelectorAll('.step').forEach(step => {
+                step.addEventListener('click', function() {
+                    const stepNumber = parseInt(this.getAttribute('data-step'));
+                    if (stepNumber < currentStep || stepNumber === 1) {
+                        goToStep(stepNumber);
+                    }
+                });
+            });
+            
+            // Function to initialize the calendar
+            function initCalendar() {
+                updateCalendar();
+                // Set today as default selected date
+                const today = new Date();
+                selectDate(today);
+            }
+            
+            // Function to update the calendar display
+            function updateCalendar() {
+                const monthYearElement = document.getElementById('current-month-year');
+                const calendarDaysElement = document.getElementById('calendar-days');
+                
+                // Clear previous days
+                calendarDaysElement.innerHTML = '';
+                
+                // Set month and year in header
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                                   "July", "August", "September", "October", "November", "December"];
+                monthYearElement.textContent = `${monthNames[selectedDate.getMonth()]} ${selectedDate.getFullYear()}`;
+                
+                // Get first day of month and total days
+                const firstDay = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+                const lastDay = new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1, 0);
+                const totalDays = lastDay.getDate();
+                const firstDayIndex = firstDay.getDay();
+                
+                // Add empty cells for days before first day of month
+                for (let i = 0; i < firstDayIndex; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.classList.add('calendar-day', 'disabled');
+                    calendarDaysElement.appendChild(emptyDay);
+                }
+                
+                // Add days of the month
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                for (let day = 1; day <= totalDays; day++) {
+                    const dayElement = document.createElement('div');
+                    dayElement.classList.add('calendar-day');
+                    dayElement.textContent = day;
+                    
+                    const currentDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), day);
+                    
+                    // Check if it's today
+                    if (currentDate.getTime() === today.getTime()) {
+                        dayElement.classList.add('today');
+                    }
+                    
+                    // Check if it's selected
+                    if (currentDate.getTime() === new Date(selectedDate.getFullYear(), selectedDate.getMonth(), selectedDate.getDate()).getTime()) {
+                        dayElement.classList.add('selected');
+                    }
+                    
+                    // Disable past dates
+                    if (currentDate < today) {
+                        dayElement.classList.add('disabled');
+                    } else {
+                        dayElement.addEventListener('click', () => selectDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth(), day)));
+                    }
+                    
+                    calendarDaysElement.appendChild(dayElement);
+                }
+            }
+            
+            // Function to select a date
+            function selectDate(date) {
+                selectedDate = date;
+                
+                // Update calendar display
+                updateCalendar();
+                
+                // Update selected date display
+                const selectedDayElement = document.getElementById('selected-day');
+                const selectedDateTextElement = document.getElementById('selected-date-text');
+                
+                selectedDayElement.textContent = date.getDate();
+                
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                                   "July", "August", "September", "October", "November", "December"];
+                selectedDateTextElement.textContent = `${monthNames[date.getMonth()]} ${date.getFullYear()}`;
+                
+                // Update time section with selected date
+                updateTimeSectionDate();
+                
+                // Enable next button if on date selection step
+                if (currentStep === 1) {
+                    document.getElementById('next-btn').disabled = false;
+                }
+                
+                // Generate new time slots for selected date
+                generateTimeSlots();
+            }
+            
+            // Function to update the date in time section
+            function updateTimeSectionDate() {
+                const selectedDateForTimeElement = document.getElementById('selected-date-for-time');
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                                   "July", "August", "September", "October", "November", "December"];
+                
+                selectedDateForTimeElement.textContent = `${monthNames[selectedDate.getMonth()]} ${selectedDate.getDate()}, ${selectedDate.getFullYear()}`;
+            }
+            
+            // Function to change month
+            function changeMonth(direction) {
+                selectedDate.setMonth(selectedDate.getMonth() + direction);
+                updateCalendar();
+            }
+            
+            // Function to generate time slots
+            function generateTimeSlots() {
+                const timeSlotsContainer = document.querySelector('.time-slots-container');
+                timeSlotsContainer.innerHTML = '';
+                
+                const timeSlots = [
+                    "09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", 
+                    "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
+                    "01:00 PM", "01:30 PM", "02:00 PM", "02:30 PM",
+                    "03:00 PM", "03:30 PM", "04:00 PM", "04:30 PM"
+                ];
+                
+                // Randomly disable some slots for realism
+                const disabledSlots = [2, 5, 9, 12]; // indices of disabled slots
+                
+                timeSlots.forEach((time, index) => {
+                    const timeSlotElement = document.createElement('div');
+                    timeSlotElement.classList.add('time-slot');
+                    timeSlotElement.textContent = time;
+                    
+                    if (disabledSlots.includes(index)) {
+                        timeSlotElement.classList.add('disabled');
+                    } else {
+                        timeSlotElement.addEventListener('click', () => selectTimeSlot(timeSlotElement, time));
+                        
+                        // If this is the first available slot and no time is selected yet, select it
+                        if (selectedTime === "" && index === 0) {
+                            selectTimeSlot(timeSlotElement, time);
+                        }
+                        
+                        // If this time was previously selected, mark it as selected
+                        if (selectedTime === time) {
+                            timeSlotElement.classList.add('selected');
+                        }
+                    }
+                    
+                    timeSlotsContainer.appendChild(timeSlotElement);
+                });
+            }
+            
+            // Function to select a time slot
+            function selectTimeSlot(element, time) {
+                // Remove selected class from all time slots
+                document.querySelectorAll('.time-slot').forEach(slot => {
+                    slot.classList.remove('selected');
+                });
+                
+                // Add selected class to clicked time slot
+                element.classList.add('selected');
+                selectedTime = time;
+                
+                // Enable next button if on time selection step
+                if (currentStep === 2) {
+                    document.getElementById('next-btn').disabled = false;
+                }
+            }
+            
+            // Function to go to the next step
+            function goToNextStep() {
+                if (currentStep < 3) {
+                    // Validate current step
+                    if (currentStep === 1 && !selectedDate) {
+                        alert("Please select a date to continue.");
+                        return;
+                    }
+                    
+                    if (currentStep === 2 && !selectedTime) {
+                        alert("Please select a time to continue.");
+                        return;
+                    }
+                    
+                    // Update confirmation details if going to step 3
+                    if (currentStep === 2) {
+                        updateConfirmationDetails();
+                    }
+                    
+                    // Move to next step
+                    goToStep(currentStep + 1);
+                }
+            }
+            
+            // Function to go to the previous step
+            function goToPrevStep() {
+                if (currentStep > 1) {
+                    goToStep(currentStep - 1);
+                }
+            }
+            
+            // Function to go to a specific step
+            function goToStep(stepNumber) {
+                // Update current step
+                currentStep = stepNumber;
+                
+                // Update step indicators
+                document.querySelectorAll('.step').forEach(step => {
+                    const stepIndex = parseInt(step.getAttribute('data-step'));
+                    
+                    step.classList.remove('active');
+                    if (stepIndex < stepNumber) {
+                        step.classList.add('completed');
+                    } else if (stepIndex === stepNumber) {
+                        step.classList.add('active');
+                        step.classList.remove('completed');
+                    } else {
+                        step.classList.remove('completed');
+                    }
+                });
+                
+                // Update step lines
+                document.querySelectorAll('.step-line').forEach((line, index) => {
+                    if (index < stepNumber - 1) {
+                        line.classList.add('active');
+                    } else {
+                        line.classList.remove('active');
+                    }
+                });
+                
+                // Show/hide sections
+                document.querySelectorAll('.booking-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                document.getElementById(`${getSectionId(stepNumber)}`).classList.add('active');
+                
+                // Update navigation buttons
+                updateNavigationButtons();
+            }
+            
+            // Function to get section ID based on step number
+            function getSectionId(stepNumber) {
+                switch(stepNumber) {
+                    case 1: return "date-section";
+                    case 2: return "time-section";
+                    case 3: return "confirmation-section";
+                    default: return "date-section";
+                }
+            }
+            
+            // Function to update navigation buttons
+            function updateNavigationButtons() {
+                const prevBtn = document.getElementById('prev-btn');
+                const nextBtn = document.getElementById('next-btn');
+                
+                // Update previous button
+                prevBtn.disabled = currentStep === 1;
+                
+                // Update next button
+                if (currentStep === 3) {
+                    nextBtn.innerHTML = 'Book Another Appointment <i class="fas fa-calendar-plus"></i>';
+                    nextBtn.onclick = () => {
+                        // Reset the booking process
+                        selectedDate = new Date();
+                        selectedTime = "";
+                        initCalendar();
+                        generateTimeSlots();
+                        goToStep(1);
+                    };
+                } else {
+                    nextBtn.innerHTML = currentStep === 1 ? 
+                        'Next: Choose Time <i class="fas fa-arrow-right"></i>' : 
+                        'Next: Confirmation <i class="fas fa-arrow-right"></i>';
+                    nextBtn.onclick = goToNextStep;
+                    
+                    // Enable/disable next button based on step completion
+                    if (currentStep === 1) {
+                        nextBtn.disabled = !selectedDate;
+                    } else if (currentStep === 2) {
+                        nextBtn.disabled = !selectedTime;
+                    }
+                }
+            }
+            
+            // Function to update confirmation details
+            function updateConfirmationDetails() {
+                const monthNames = ["January", "February", "March", "April", "May", "June",
+                                   "July", "August", "September", "October", "November", "December"];
+                
+                // Format the date
+                const formattedDate = `${monthNames[selectedDate.getMonth()]} ${selectedDate.getDate()}, ${selectedDate.getFullYear()}`;
+                
+                // Update confirmation elements
+                document.getElementById('confirm-date').textContent = formattedDate;
+                document.getElementById('confirm-time').textContent = selectedTime;
+                
+                // Generate a random booking reference
+                const refNumber = Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('booking-ref').textContent = `BK-${selectedDate.getFullYear()}-${refNumber}`;
+                
+                // Update selected date in time section
+                updateTimeSectionDate();
+            }
+            
+            // Initialize with a selected date and time
+            selectDate(new Date());
+            selectedTime = "10:00 AM";
+            
+            // Initialize navigation buttons
+            updateNavigationButtons();
+        });
+    </script>
+</body>
+</html>

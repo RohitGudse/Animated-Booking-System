@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us - Akhil Construction</title>
+  <!-- <link rel="stylesheet" href="../CSS/service.css" /> -->
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #040404;
+      color: #ffffff;
+    }
+
+    /* Header */
+    header {
+      background-color: #000000;
+      color: rgb(255, 255, 255);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 50px;
+      font-weight: lighter;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: rgb(255, 255, 255);
+      font-weight: 500;
+    }
+
+    /* Container */
+    .container {
+      padding: 40px;
+    }
+
+    .about,
+    .services,
+    .cta,
+    .stats-section {
+      margin-bottom: 60px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 80px;
+      margin-top: 30px;
+    }
+
+    .service-card {
+      background-color: rgb(0, 0, 0);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .cta a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #0077b6;
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+      border-radius: 5px;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      text-align: center;
+    }
+
+    .stats-section h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .stats-section p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #0077b6;
+      color: rgb(0, 0, 0);
+      text-decoration: none;
+      border-radius: 5px;
+      margin-bottom: 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .stat-box {
+      background-color: rgb(255, 255, 255);
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .stat-box h2 {
+      font-size: 28px;
+      color: #0077b6;
+      margin-bottom: 10px;
+    }
+
+    .stat-box p {
+      font-size: 16px;
+    }
+
+    footer {
+      background-color: #489041;
+      color: #000000;
+      padding: 40px 20px 20px;
+      font-size: 14px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+
+    .footer-container h3,
+    .footer-container h4 {
+      margin-bottom: 10px;
+      color: #fcbf49;
+    }
+
+    .footer-about p,
+    .footer-contact p,
+    .footer-links ul,
+    .footer-social {
+      line-height: 1.6;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .footer-links ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .social-icons a {
+      margin-right: 10px;
+      display: inline-block;
+    }
+
+    .social-icons img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #ccc;
+      padding-top: 15px;
+      font-size: 13px;
+      color: #ccc;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Akhil Construction</div>
+    <nav>
+      <ul>
+        <li><a href="../html/index.html">Home</a></li>
+        <li><a href="../html/service.html">Services</a></li>
+        <li><a href="../html/projects.html">Projects</a></li>
+        <li><a href="../html/about.html">About</a></li>
+        <li><a href="../html/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+
+    <section class="about">
+      <h2>About Us</h2>
+      <p>
+        Akhil Construction has been a trusted name in Mumbai’s construction industry for over 30 years.
+        We specialize in quality craftsmanship, innovative designs, and timely project delivery.
+        Our passion is turning your vision into reality — be it homes, commercial spaces, or infrastructure.
+      </p>
+    </section>
+
+    <section class="services">
+      <h2>Our Services</h2>
+      <div class="services-grid">
+
+        <div class="service-card">
+          <img src="../Image/Residential Building Construction in india.jpg" alt="Residential Construction" />
+          <h3>Residential Construction</h3>
+          <p>Residential Building Construction (apartments, villas, row houses)</p>
+        </div>
+
+        <div class="service-card">
+          <img src="../Image/shopping-malls-in-india.jpg" alt="Commercial Spaces" />
+          <h3>Commercial Spaces</h3>
+          <p>Commercial Building Construction (offices, shopping malls, complexes)</p>
+        </div>
+
+        <div class="service-card">
+          <img src="../Image/School-of-Planning-.webp" alt="Infrastructure Development" />
+          <h3>Institutional Buildings</h3>
+          <p>Institutional Buildings (schools, colleges, hospitals, government offices)</p>
+        </div>
+
+        <div class="service-card">
+          <img src="../Image/1high-rise-building-under-construction-.jpg" alt="Renovation & Restoration" />
+          <h3>High-Rise & Skyscraper</h3>
+          <p>High-Rise & Skyscraper Construction</p>
+        </div>
+
+        <div class="service-card">
+          <img src="../Image/renovation.jpg" alt="Renovation & Restoration" />
+          <h3>Structural Repairs & Strengthening</h3>
+          <p>Transforming old spaces into new, modern masterpieces.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="../Image/Structural Repairs & Strengthening.jpg" alt="Renovation & Restoration" />
+          <h3>Renovation & Restoration</h3>
+          <p>plastering, painting, tiling, false ceiling.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="../Image/plaster-of-paris-false-ceiling.jpg" alt="Renovation & Restoration" />
+          <h3>Interior & Exterior Finishing</h3>
+          <p>Transforming old spaces into new, modern masterpieces.</p>
+        </div>
+
+        <div class="service-card">
+          <img src="../Image/Concrete & Steel Structural.jpg" alt="Renovation & Restoration" />
+          <h3>Concrete & Steel Structural Work</h3>
+          <p>Foundations, RCC works, steel frame buildings.</p>
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <section class="stats-section">
+      <h1>25,000+ Trusted Partnerships built on Results</h1>
+      <p>Trusted by over 25,000 of the world's most successful companies, we deliver reliable, high-performance
+        solutions that drive real business results.</p>
+      <a href="#" class="btn">Discover more</a>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <h2>390+</h2>
+          <p>Expert Support Team</p>
+        </div>
+        <div class="stat-box">
+          <h2>24k+</h2>
+          <p>Project Completed</p>
+        </div>
+        <div class="stat-box">
+          <h2>90%</h2>
+          <p>Repeated Customers</p>
+        </div>
+        <div class="stat-box">
+          <h2>99%</h2>
+          <p>Satisfaction Client</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <h2>Ready to Build Your Dream?</h2>
+      <a href="../html/contact.html">Contact Us</a>
+    </section>
+
+  </div>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>Akhil Construction</h3>
+        <p>Building trust for over 30 years. We deliver quality, innovation, and reliability in every project.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="../html/index.html">Home</a></li>
+          <li><a href="../html/service.html">Services</a></li>
+          <li><a href="../html/projects.html">Projects</a></li>
+          <li><a href="../html/about.html">About</a></li>
+          <li><a href="../html/contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Contact Us</h4>
+        <p>Email: info@akhilconstruction.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Address: Borivali, Mumbai, India</p>
+      </div>
+
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="#"><img src="../Image/facebook-icon.png" alt="Facebook" /></a>
+          <a href="#"><img src="../Image/twitter-icon.png" alt="Twitter" /></a>
+          <a href="#"><img src="../Image/linkedin-icon.png" alt="LinkedIn" /></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2025 Akhil Construction. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+</body>
+
+</html>

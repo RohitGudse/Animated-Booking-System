@@ -1,0 +1,187 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #000000;
+  color: #333;
+}
+
+/* Header */
+header {
+  background-color: #489041;
+  color: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 50px;
+  font-weight: lighter;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+}
+
+/* ======================== */
+h1,
+h2,
+h3 {
+  color: #023e8a;
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1.2rem;
+  font-size: 1.1rem;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: 10px;
+}
+
+a {
+  color: #0077b6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Container */
+.container {
+  max-width: 1900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+}
+
+header p {
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+}
+
+/* About Section */
+.about {
+  background: white;
+  padding: 2rem 2rem 3rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.about p {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Services Section */
+.services {
+  margin-bottom: 3rem;
+}
+
+.services h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.service-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(225, 10, 10, 0.1);
+  text-align: center;
+  cursor: default;
+  transition: box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(-5px);
+}
+
+.service-card img {
+  height: 890px;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  user-select: none;
+}
+
+.service-card h3 {
+  margin-bottom: 0.5rem;
+  color: #0077b6;
+}
+
+.service-card p {
+  font-size: 1rem;
+  color: #555;
+}
+/* ======================================== */
+
+/* ======================================== */
+/* Footer Call To Action */
+.cta {
+  background: #0077b6;
+  color: white;
+  padding: 3rem 1rem;
+  text-align: center;
+  border-radius: 15px;
+  margin-bottom: 3rem;
+}
+
+.cta h2 {
+  margin-bottom: 1rem;
+  font-size: 2.5rem;
+}
+
+.cta a {
+  background: white;
+  color: #0077b6;
+  padding: 12px 32px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  border-radius: 30px;
+  display: inline-block;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0, 119, 182, 0.3);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.cta a:hover {
+  background: #023e8a;
+  color: white;
+}
+/* ======================================== */
